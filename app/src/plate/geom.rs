@@ -156,7 +156,7 @@ fn smooth(a: f32, b: f32, x: f32) -> f32 {
 
 pub(super) const PORTRAIT: &[u8] = include_bytes!("../portrait.r8");
 pub(super) const PORTRAIT_SIDE: u32 = 256;
-pub(super) const SUBJECT: f32 = 0.264;
+pub(super) const SUBJECT: f32 = 0.22;
 pub(super) const FACE_CLEAR: f32 = 1.5;
 
 fn tone(qx: f32, qy: f32) -> f32 {

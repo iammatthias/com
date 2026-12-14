@@ -111,7 +111,7 @@ fn turn_of(s: f32) -> f32 {
 }
 
 // half the portrait's side, in units of the shorter screen side
-const SUBJECT: f32 = 0.264;
+const SUBJECT: f32 = 0.22;
 // line spacings of clear paper kept between the head and the first titles (plate/ FACE_CLEAR)
 const FACE_CLEAR: f32 = 1.5;
 
