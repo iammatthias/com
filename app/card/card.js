@@ -7,7 +7,7 @@ const DPR = kind === "icon" ? 8 : 2, W = kind === "icon" ? 1536 : 2400, H = kind
 const SPACING = 15;
 const LIFT = 0.06, SUBJECT = 0.22, CONTROL_RADIUS = 20;
 const FONT = 40, PEN_RAW = (2.52 * FONT) / 52, HAIR = (5 * FONT) / 52, PAD = 10;
-const CONTROLS = { warp: 1.0, disp: 0.22, ab: 0.35, flare: 0.4, haze: 0.3 };
+const CONTROLS = { warp: 1.618, disp: 0.34, ab: 0.35, flare: 0.4, haze: 0.3 };
 const hex = (h) => [((h >> 16) & 255) / 255, ((h >> 8) & 255) / 255, (h & 255) / 255, 1];
 const PAPER = hex(0xf4efe4), INK = hex(0x1b1814), ACCENT = hex(0x1f55c2);
 const STOPS = [0x3c60bc, 0x1F7549, 0x88600c, 0xAD4826, 0x8a4ba8].map(hex);
