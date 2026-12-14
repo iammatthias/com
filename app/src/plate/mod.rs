@@ -33,8 +33,8 @@ use input::Touches;
 use reveal::Reveal;
 pub use title::{Mark, Title};
 
-const SCRIPT_EM: f32 = 20.0;
-const SCRIPT_EM_PHONE: f32 = 18.0;
+const SCRIPT_EM: f32 = 24.0;
+const SCRIPT_EM_PHONE: f32 = 22.0;
 pub const LIFT: f32 = 0.06;
 
 struct Controls {
@@ -49,11 +49,11 @@ struct Controls {
 }
 
 const CONTROLS: Controls = Controls {
-    em: 1.0,
-    bias: -0.2,
+    em: 0.78,
+    bias: 0.35,
     speed: 0.2,
-    warp: 2.15,
-    disp: 0.45,
+    warp: 1.0,
+    disp: 0.22,
     ab: 0.35,
     flare: 0.4,
     haze: 0.3,
