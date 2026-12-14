@@ -1,0 +1,63 @@
+{
+  "kind": "doc",
+  "doc": {
+    "title": "Buddydex",
+    "section": {
+      "slug": "experiments",
+      "name": "Experiments"
+    },
+    "rkey": "1789660275000-buddydex",
+    "cid": "bafyexpbuddydex",
+    "renderKey": "bafyexpbuddydex@2026-09-20T05:15:21Z@2025-01-02T00:00:00Z@Experiments|",
+    "href": "/experiments/1789660275000-buddydex",
+    "publishedAt": "2026-09-20T05:15:21Z",
+    "updatedAt": "2025-01-02T00:00:00Z",
+    "tags": [],
+    "description": "BuddyDex brute-forces the hashing behind Claude Code's April Fools' buddies.",
+    "readingMinutes": 1,
+    "markdown": "![](https://blobs.farfield.systems/blobs/bafkreiaghtpei6oudr2froeg24hkjaw5gpaah667m5kely5l6yhwiv6fxi)\n\nGotta hash them all. More is [here](https://iammatthias.com/posts/1775137360175-i-got-a-common-turtle).",
+    "links": {
+      "cta": {
+        "kind": "live",
+        "href": "https://buddydex.fun/",
+        "text": "Open buddydex.fun"
+      },
+      "groups": [
+        {
+          "links": [
+            {
+              "kind": "live",
+              "href": "https://buddydex.fun/",
+              "destination": "buddydex.fun"
+            },
+            {
+              "kind": "source",
+              "href": "https://github.com/iammatthias/buddydex",
+              "destination": "GitHub"
+            },
+            {
+              "kind": "package",
+              "href": "https://www.npmjs.com/package/buddydex",
+              "destination": "npm"
+            }
+          ]
+        }
+      ]
+    },
+    "media": {},
+    "series": {},
+    "related": [
+      {
+        "title": "AtProto",
+        "href": "/experiments/1789491418000-atproto",
+        "section": "experiments",
+        "description": "Three ATProto tools: Nimbus, Sonde and atproto-wc.",
+        "publishedAt": "2026-09-20T05:15:08Z"
+      }
+    ],
+    "prev": {
+      "title": "AtProto",
+      "href": "/experiments/1789491418000-atproto"
+    }
+  }
+}

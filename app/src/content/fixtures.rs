@@ -227,6 +227,7 @@ fn doc_from(md: &str, media: HashMap<String, Media>) -> Doc {
         description: f.description,
         reading_minutes: None,
         markdown: body,
+        links: None,
         media,
         series: HashMap::new(),
         related,

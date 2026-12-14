@@ -94,6 +94,9 @@ pub fn doc(
                 .child(desc.to_string()),
         );
     }
+    if let Some(cta) = doc.links.as_ref().and_then(|l| l.cta.as_ref()) {
+        head = head.child(super::links::button(cta, &key, width, nav, theme));
+    }
     if !doc.tags.is_empty() {
         head = head.child(
             div()
@@ -113,8 +116,11 @@ pub fn doc(
     }
     let mut body = render::blocks(body, &ctx, window, cx);
     super::toc::mark(&mut body, &contents);
+    col = col.child(render::stacked(body));
+    if let Some(links) = &doc.links {
+        col = col.child(super::links::section(links, &key, width, nav, theme));
+    }
     col = col
-        .child(render::stacked(body))
         .child(div().pt(px(24.)).child(double_rule(theme, 64.)))
         .child(terrazzo_banner(&doc.rkey, &doc.cid, width, window, cx))
         .child(colophon(

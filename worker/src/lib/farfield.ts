@@ -57,6 +57,7 @@ export interface Entry {
     publishedAt?: string;
     createdAt: string;
     updatedAt: string;
+    meta?: Record<string, unknown>;
 }
 
 export interface Series {

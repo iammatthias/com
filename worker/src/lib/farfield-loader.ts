@@ -80,6 +80,7 @@ export interface DocumentData {
     publication: PublicationData;
     tags: string[];
     body: string;
+    meta?: Record<string, unknown>;
     seriesKey?: string;
 }
 
@@ -140,6 +141,7 @@ export function entryToDocument(
         publication: pub,
         tags: entry.tags ?? [],
         body: entry.body,
+        ...(entry.meta && { meta: entry.meta }),
     };
 }
 

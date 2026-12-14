@@ -52,6 +52,7 @@ import {
     menuGroups,
 } from "../pages/static";
 import { glassPick, type GlassPick } from "./glass";
+import { projectLinks, withoutLinkRow } from "./project-links";
 
 export const redirectDeps: RedirectDeps = {
     publications: publicationSlugSet,
@@ -233,6 +234,7 @@ async function docRoute(pub: string, slug: string): Promise<AppRoute> {
     const older = at >= 0 ? siblings[at + 1] : undefined;
     const newer = at > 0 ? siblings[at - 1] : undefined;
     const [{ media, series }, seriesKey] = await Promise.all([collectMedia(doc.body), seriesKeyOf(doc.body)]);
+    const links = projectLinks(doc.meta);
     const out: AppDoc = {
         title: doc.title,
         section: { slug: doc.publication.slug, name: doc.publication.name },
@@ -245,7 +247,8 @@ async function docRoute(pub: string, slug: string): Promise<AppRoute> {
         tags: doc.tags,
         description: docDescription(doc),
         readingMinutes: readingTime(doc.body).minutes,
-        markdown: doc.body,
+        markdown: links ? withoutLinkRow(doc.body, links) : doc.body,
+        ...(links && { links }),
         media,
         series,
         related: related.map((r) => ({

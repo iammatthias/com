@@ -1,3 +1,5 @@
+import type { AppLinks } from "./lib/project-links";
+
 export interface AppTimelineItem {
     title: string;
     href: string;
@@ -119,6 +121,7 @@ export interface AppDoc {
     description: string;
     readingMinutes: number;
     markdown: string;
+    links?: AppLinks;
     media: AppMediaMap;
     series: AppSeriesMap;
     related: AppRelated[];

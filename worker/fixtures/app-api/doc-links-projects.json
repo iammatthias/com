@@ -1,0 +1,84 @@
+{
+  "kind": "doc",
+  "doc": {
+    "title": "AtProto",
+    "section": {
+      "slug": "experiments",
+      "name": "Experiments"
+    },
+    "rkey": "1789491418000-atproto",
+    "cid": "bafyexpatproto",
+    "renderKey": "bafyexpatproto@2026-09-20T05:15:08Z@2025-01-02T00:00:00Z@Experiments|",
+    "href": "/experiments/1789491418000-atproto",
+    "publishedAt": "2026-09-20T05:15:08Z",
+    "updatedAt": "2025-01-02T00:00:00Z",
+    "tags": [],
+    "description": "Three ATProto tools: Nimbus, Sonde and atproto-wc.",
+    "readingMinutes": 1,
+    "markdown": "Three tools.",
+    "links": {
+      "groups": [
+        {
+          "project": "Sonde",
+          "links": [
+            {
+              "kind": "live",
+              "href": "https://sonde.blue/",
+              "destination": "sonde.blue"
+            },
+            {
+              "kind": "source",
+              "href": "https://github.com/iammatthias/sonde",
+              "destination": "GitHub"
+            }
+          ]
+        },
+        {
+          "project": "atproto-wc",
+          "links": [
+            {
+              "kind": "live",
+              "href": "https://atproto-wc.iammatthias.com/",
+              "destination": "atproto-wc.iammatthias.com"
+            },
+            {
+              "kind": "source",
+              "href": "https://github.com/iammatthias/atproto-wc",
+              "destination": "GitHub"
+            },
+            {
+              "kind": "package",
+              "href": "https://www.npmjs.com/package/atproto-wc",
+              "destination": "npm"
+            }
+          ]
+        },
+        {
+          "project": "Nimbus",
+          "links": [
+            {
+              "kind": "source",
+              "href": "https://github.com/iammatthias/nimbus",
+              "destination": "GitHub"
+            }
+          ]
+        }
+      ]
+    },
+    "media": {},
+    "series": {},
+    "related": [
+      {
+        "title": "Buddydex",
+        "href": "/experiments/1789660275000-buddydex",
+        "section": "experiments",
+        "description": "BuddyDex brute-forces the hashing behind Claude Code's April Fools' buddies.",
+        "publishedAt": "2026-09-20T05:15:21Z"
+      }
+    ],
+    "next": {
+      "title": "Buddydex",
+      "href": "/experiments/1789660275000-buddydex"
+    }
+  }
+}

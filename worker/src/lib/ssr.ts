@@ -15,6 +15,7 @@ import { STATIC_PAGES, SOCIAL_HREFS } from "../pages/static";
 import { transformAlerts } from "./markdown-text";
 import { glassPick, type GlassPick } from "./glass";
 import { SITE_IDENTITY } from "./agent-surface";
+import { LINK_LABELS, type AppLinkGroup, type AppLinks } from "./project-links";
 
 export interface SsrPage {
     head: PageHead;
@@ -131,6 +132,16 @@ function colophon(fields: Array<{ label: string; value: string; href?: string; d
 function relMe(html: string): string {
     return html.replace(/<a href="([^"]+)">/g, (m, href: string) =>
         SOCIAL_HREFS.has(href) ? `<a href="${href}" rel="me noopener">` : m,
+    );
+}
+
+function linksHtml(links: AppLinks): string {
+    const rows = (g: AppLinkGroup) =>
+        `<dl>${g.links.map((l) => `<dt>${h(LINK_LABELS[l.kind])}</dt><dd><a href="${a(l.href)}">${h(l.destination)}</a></dd>`).join("")}</dl>`;
+    return (
+        `<section class="doc-links" aria-label="Links"><h2>Links</h2>` +
+        links.groups.map((g) => (g.project ? `<h3>${h(g.project)}</h3>` : "") + rows(g)).join("") +
+        `</section>`
     );
 }
 
@@ -320,9 +331,11 @@ export async function renderRoute(route: AppRoute, path: string): Promise<SsrPag
                 (d.tags.length
                     ? `<ul class="tags">${d.tags.map((t) => `<li><a href="/tags/${a(encodeURIComponent(t))}">${h(t)}</a></li>`).join("")}</ul>`
                     : "") +
+                (d.links?.cta ? `<p class="cta"><a href="${a(d.links.cta.href)}">${h(d.links.cta.text)}</a></p>` : "") +
                 `</header>` +
                 toc +
                 `<div class="doc-body">${bodyHtml}</div>` +
+                (d.links ? linksHtml(d.links) : "") +
                 colophon([
                     { label: "collection", value: d.section.slug },
                     { label: "rkey", value: d.rkey },

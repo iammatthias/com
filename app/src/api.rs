@@ -175,6 +175,46 @@ pub struct Series {
     pub layout: SeriesLayout,
 }
 
+#[derive(Clone, Copy, Debug, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "lowercase")]
+pub enum LinkKind {
+    Live,
+    Demo,
+    App,
+    Source,
+    Package,
+    Docs,
+    Paper,
+}
+
+#[derive(Clone, Debug, Deserialize)]
+pub struct ProjectLink {
+    pub kind: LinkKind,
+    pub href: String,
+    pub destination: String,
+}
+
+#[derive(Clone, Debug, Deserialize)]
+pub struct LinkGroup {
+    #[serde(default)]
+    pub project: Option<String>,
+    pub links: Vec<ProjectLink>,
+}
+
+#[derive(Clone, Debug, Deserialize)]
+pub struct Cta {
+    pub kind: LinkKind,
+    pub href: String,
+    pub text: String,
+}
+
+#[derive(Clone, Debug, Deserialize)]
+pub struct Links {
+    #[serde(default)]
+    pub cta: Option<Cta>,
+    pub groups: Vec<LinkGroup>,
+}
+
 #[derive(Clone, Debug, Default, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct Doc {
@@ -189,6 +229,7 @@ pub struct Doc {
     pub description: Option<String>,
     pub reading_minutes: Option<u32>,
     pub markdown: String,
+    pub links: Option<Links>,
     pub media: HashMap<String, Media>,
     pub series: HashMap<String, Series>,
     pub related: Vec<RelatedRef>,
@@ -415,7 +456,7 @@ pub fn blob_url(cid: &str) -> String {
 
 #[cfg(test)]
 mod tests {
-    use super::{Media, Paging, RoutePayload, img_url, local};
+    use super::{LinkKind, Links, Media, Paging, RoutePayload, img_url, local};
 
     fn media(mime: &str) -> Media {
         Media {
@@ -490,5 +531,48 @@ mod tests {
         assert_eq!(paging("feed"), p(1, 2, 24));
         assert_eq!(paging("feed-page-2"), p(2, 2, 24));
         assert_eq!(paging("tag"), p(1, 1, 1));
+    }
+
+    #[test]
+    fn experiment_docs_read_their_links() {
+        let dir =
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../worker/fixtures/app-api");
+        let links = |name: &str| {
+            let bytes = std::fs::read(dir.join(format!("{name}.json"))).unwrap();
+            match serde_json::from_slice::<RoutePayload>(&bytes).unwrap() {
+                RoutePayload::Doc { doc } => doc.links.unwrap(),
+                other => panic!("{name}: {other:?}"),
+            }
+        };
+        let rows = |l: &Links| {
+            l.groups
+                .iter()
+                .map(|g| {
+                    let kinds = g.links.iter().map(|l| (l.kind, l.destination.clone()));
+                    (g.project.clone(), kinds.collect::<Vec<_>>())
+                })
+                .collect::<Vec<_>>()
+        };
+        let one = links("doc-links");
+        let cta = one.cta.as_ref().unwrap();
+        assert_eq!(
+            (cta.kind, cta.text.as_str()),
+            (LinkKind::Live, "Open buddydex.fun")
+        );
+        assert_eq!(
+            rows(&one),
+            vec![(
+                None,
+                vec![
+                    (LinkKind::Live, "buddydex.fun".into()),
+                    (LinkKind::Source, "GitHub".into()),
+                    (LinkKind::Package, "npm".into()),
+                ]
+            )]
+        );
+        let many = links("doc-links-projects");
+        assert!(many.cta.is_none());
+        let projects: Vec<_> = rows(&many).into_iter().map(|(p, _)| p.unwrap()).collect();
+        assert_eq!(projects, ["Sonde", "atproto-wc", "Nimbus"]);
     }
 }

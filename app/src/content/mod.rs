@@ -6,6 +6,7 @@ mod feed;
 pub(crate) mod fixtures;
 mod format;
 mod lightbox;
+mod links;
 mod listing;
 mod md;
 pub mod media;
